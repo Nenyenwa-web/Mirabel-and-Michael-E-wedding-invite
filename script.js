@@ -1,97 +1,179 @@
 let currentSlide = 0;
+let carouselTimer = null;
+let countdownInterval = null;
+let envelopeOpened = false;
+
+const weddingDate = new Date(
+"2027-01-06T10:00:00+01:00"
+).getTime();
 
 function openEnvelope() {
-    const envelope = document.querySelector('.envelope');
-    envelope.classList.add('opened');
-    document.getElementById('invite').style.display = 'block';
+if (envelopeOpened) return;
 
-    // Play background music
-    const audio = document.getElementById('weddingMusic');
-    audio.play().catch(error => console.log("Audio playback failed:", error));
+envelopeOpened = true;
 
-    // Start the image carousel
-    startCarousel();
+const envelope = document.querySelector(".envelope");
+const invitation = document.getElementById("invite");
+
+envelope.classList.add("opened");
+invitation.style.display = "block";
+
+// Play music after the guest opens the invitation
+const audio = document.getElementById("weddingMusic");
+
+audio.play().catch(error => {
+console.log("Music playback requires user interaction:", error);
+});
+
+// Start the photo slideshow
+startCarousel();
 }
 
 function startCarousel() {
-    const slides = document.querySelectorAll('#carousel img');
-    const captions = document.querySelectorAll('#carousel .caption');
-    slides.forEach(slide => slide.style.display = 'none');
-    captions.forEach(caption => caption.style.display = 'none');
+const slides = document.querySelectorAll("#carousel .slide");
 
-    function showSlide() {
-        if (currentSlide < slides.length) {
-            slides[currentSlide].style.display = 'block';
-            captions[currentSlide].style.display = 'block';
-        } else {
-            document.getElementById('finalMessage').style.display = 'block';
-            document.getElementById('inviteMessage').style.display = 'block';
-            document.getElementById('rsvpBtn').style.display = 'block';
-            document.getElementById('saveDate').style.display = 'block';
-            return;
-        }
+currentSlide = 0;
 
-        setTimeout(() => {
-            slides[currentSlide].style.display = 'none';
-            captions[currentSlide].style.display = 'none';
-            currentSlide++;
-            showSlide();
-        }, 2500);
-    }
+document.getElementById("carousel").style.display = "block";
 
-    document.getElementById('carousel').style.display = 'block';
-    showSlide();
+showSlide();
+
+carouselTimer = setInterval(() => {
+currentSlide++;
+
+if (currentSlide >= slides.length) {
+clearInterval(carouselTimer);
+showWeddingDetails();
+return;
 }
 
-// Swipe functionality
-document.addEventListener("touchstart", handleTouchStart, false);
-document.addEventListener("touchmove", handleTouchMove, false);
-
-let xDown = null;
-
-function handleTouchStart(evt) {
-    xDown = evt.touches[0].clientX;
+showSlide();
+}, 3500);
 }
 
-function handleTouchMove(evt) {
-    if (!xDown) {
-        return;
-    }
+function showSlide() {
+const slides = document.querySelectorAll("#carousel .slide");
 
-    let xUp = evt.touches[0].clientX;
-    let xDiff = xDown - xUp;
-
-    if (xDiff > 0) {
-        nextSlide();
-    } else {
-        prevSlide();
-    }
-
-    xDown = null;
+slides.forEach((slide, index) => {
+slide.style.display =
+index === currentSlide ? "block" : "none";
+});
 }
 
-function nextSlide() {
-    if (currentSlide < document.querySelectorAll('#carousel img').length - 1) {
-        document.querySelectorAll('#carousel img')[currentSlide].style.display = 'none';
-        document.querySelectorAll('#carousel .caption')[currentSlide].style.display = 'none';
-        currentSlide++;
-        document.querySelectorAll('#carousel img')[currentSlide].style.display = 'block';
-        document.querySelectorAll('#carousel .caption')[currentSlide].style.display = 'block';
-    }
+function showWeddingDetails() {
+document.getElementById("carousel").style.display = "none";
+
+document.getElementById("weddingDetails").style.display = "block";
+
+startCountdown();
 }
 
-function prevSlide() {
-    if (currentSlide > 0) {
-        document.querySelectorAll('#carousel img')[currentSlide].style.display = 'none';
-        document.querySelectorAll('#carousel .caption')[currentSlide].style.display = 'none';
-        currentSlide--;
-        document.querySelectorAll('#carousel img')[currentSlide].style.display = 'block';
-        document.querySelectorAll('#carousel .caption')[currentSlide].style.display = 'block';
-    }
+function startCountdown() {
+updateCountdown();
+
+countdownInterval = setInterval(updateCountdown, 1000);
 }
+
+function updateCountdown() {
+const now = Date.now();
+const difference = weddingDate - now;
+
+if (difference <= 0) {
+clearInterval(countdownInterval);
+
+document.getElementById("countdown").innerHTML =
+"<h2>Today is our forever! ❤️</h2>";
+
+document.getElementById("countdown").style.display = "block";
+
+document.getElementById("finalMessage").textContent =
+"Today, we say I DO! ❤️";
+
+return;
+}
+
+const days = Math.floor(
+difference / (1000 * 60 * 60 * 24)
+);
+
+const hours = Math.floor(
+(difference / (1000 * 60 * 60)) % 24
+);
+
+const minutes = Math.floor(
+(difference / (1000 * 60)) % 60
+);
+
+const seconds = Math.floor(
+(difference / 1000) % 60
+);
+
+document.getElementById("days").textContent =
+String(days).padStart(2, "0");
+
+document.getElementById("hours").textContent =
+String(hours).padStart(2, "0");
+
+document.getElementById("minutes").textContent =
+String(minutes).padStart(2, "0");
+
+document.getElementById("seconds").textContent =
+String(seconds).padStart(2, "0");
+}
+
+// Swipe navigation for the photo slideshow
+
+let touchStartX = 0;
+
+const carousel = document.getElementById("carousel");
+
+carousel.addEventListener("touchstart", function(event) {
+touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+carousel.addEventListener("touchend", function(event) {
+if (!envelopeOpened) return;
+
+const touchEndX = event.changedTouches[0].screenX;
+const difference = touchStartX - touchEndX;
+
+if (Math.abs(difference) < 50) return;
+
+const slides = document.querySelectorAll("#carousel .slide");
+
+if (difference > 0 && currentSlide < slides.length - 1) {
+currentSlide++;
+} else if (difference < 0 && currentSlide > 0) {
+currentSlide--;
+} else {
+return;
+}
+
+// Reset automatic slideshow timer after a swipe
+clearInterval(carouselTimer);
+
+showSlide();
+
+carouselTimer = setInterval(() => {
+currentSlide++;
+
+if (currentSlide >= slides.length) {
+clearInterval(carouselTimer);
+showWeddingDetails();
+return;
+}
+
+showSlide();
+}, 3500);
+
+}, { passive: true });
+
+// RSVP button
 
 function rsvp() {
-    alert("Thank you for RSVPing! See you at the wedding!");
-    window.location.href = "https://your-rsvp-link.com"; // Replace with the actual RSVP link
+alert(
+"Thank you for celebrating with Michael and Mirabel! " +
+"Please contact the couple to confirm your attendance."
+);
 }
 

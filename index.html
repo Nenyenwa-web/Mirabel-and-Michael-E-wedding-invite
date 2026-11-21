@@ -1,40 +1,223 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation</title>
+
+    <meta name="theme-color" content="#4a172b">
+
+    <title>Michael & Mirabel | Our Wedding</title>
+
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <link rel="stylesheet" href="styles.css">
+
 </head>
+
 <body>
-    <audio id="weddingMusic" src="./upbeat/music.mp3"></audio>
-    <div class="container">
-        <div class="envelope" onclick="openEnvelope()"></div>
-        <div class="invitation" id="invite">            
-            <div class="carousel" id="carousel">
-                <img src="./love/love1.jpg" alt="First Date">
-                <p class="caption">"It all started with an awkward hello..."</p>
-                <img src="./love/love2.jpg" alt="First Trip">
-                <p class="caption">"And then, we traveled the world together!"</p>
-                <img src="./love/love3.jpg" alt="Goofy Moments">
-                <p class="caption">"Laughter is the secret to our love!"</p>                
-                <img src="./love/love5.jpg" alt="Family Approval">
-                <p class="caption">"Even our families approve! (Phew!)"</p>               
-                <img src="./love/love7.jpg" alt="Our Future Family">
-                <p class="caption">"Meet the future star of our family sitcom!"</p>
-                <img src="./love/love4.jpg" alt="Engagement">
-                <p class="caption">"She said yes! Now, we say 'I do'!"</p>                
-                <img src="./love/love6.jpg" alt="Final Countdown">
-                <p class="caption">"Now, it's time to celebrate with YOU!"</p>
+
+    <audio id="weddingMusic" src="./upbeat/music.mp3" loop></audio>
+
+    <main class="container">
+
+        <div class="envelope" onclick="openEnvelope()">
+
+            <div class="envelope-text">
+
+                <span>YOU ARE INVITED</span>
+
+                <h1>M & M</h1>
+
+                <p>Tap to open our invitation ♡</p>
+
             </div>
-            <img src="./love/save-the-date.jpg" alt="Save the Date" class="save-the-date" id="saveDate">
-            <h2 id="finalMessage" style="display: none;">Love is in the air! </h2>
-            <h2 id="inviteMessage" style="display: none;">"And so is cake, music, and a free dinner. Join us as we tie the knot!" 💍🎉</h2>
-            <button class="rsvp-btn" id="rsvpBtn" onclick="rsvp()" style="display: none;">RSVP Now</button>
+
         </div>
-    </div>
+
+        <section class="invitation" id="invite">
+
+            <header class="couple-heading">
+
+                <p class="eyebrow">TOGETHER WITH OUR FAMILIES</p>
+
+                <h1>Izuchukwu Michael</h1>
+
+                <span class="ampersand">&</span>
+
+                <h1>Chinenye Mirabel</h1>
+
+                <p class="intro">Joyfully invite you to celebrate their love and union.</p>
+
+            </header>
+
+            <div class="carousel" id="carousel">
+
+                <div class="slide">
+
+                    <img src="./love/love1.jpg" alt="Our first date">
+
+                    <p class="caption">It all started with an awkward hello...</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love2.jpg" alt="Our first trip">
+
+                    <p class="caption">And then, we travelled the world together!</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love3.jpg" alt="Our happy moments">
+
+                    <p class="caption">Laughter is the secret to our love!</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love5.jpg" alt="Our families">
+
+                    <p class="caption">Two families, one beautiful story.</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love7.jpg" alt="Our future">
+
+                    <p class="caption">Dreaming of all the beautiful tomorrows.</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love4.jpg" alt="Our engagement">
+
+                    <p class="caption">She said yes! Now, we say I do!</p>
+
+                </div>
+
+                <div class="slide">
+
+                    <img src="./love/love6.jpg" alt="Our celebration">
+
+                    <p class="caption">Now, it's time to celebrate with YOU!</p>
+
+                </div>
+
+            </div>
+
+            <div class="wedding-details" id="weddingDetails">
+
+                <img src="./love/save-the-date.jpg"
+
+                     alt="Save the date"
+
+                     class="save-the-date"
+
+                     id="saveDate">
+
+                <p class="eyebrow">THE COUNTDOWN TO FOREVER</p>
+
+                <h2 class="countdown-title">Until We Say "I Do"</h2>
+
+                <div class="countdown" id="countdown">
+
+                    <div class="countdown-unit">
+
+                        <span id="days">00</span>
+
+                        <small>DAYS</small>
+
+                    </div>
+
+                    <div class="countdown-unit">
+
+                        <span id="hours">00</span>
+
+                        <small>HOURS</small>
+
+                    </div>
+
+                    <div class="countdown-unit">
+
+                        <span id="minutes">00</span>
+
+                        <small>MINUTES</small>
+
+                    </div>
+
+                    <div class="countdown-unit">
+
+                        <span id="seconds">00</span>
+
+                        <small>SECONDS</small>
+
+                    </div>
+
+                </div>
+
+                <p class="wedding-date">WEDNESDAY, 6TH JANUARY 2027</p>
+
+                <div class="event-info">
+
+                    <h3>THE WEDDING CEREMONY</h3>
+
+                    <p>10:00 AM</p>
+
+                    <p>St. Theresa Cathedral Parish</p>
+
+                    <p>Nsukka, Enugu State</p>
+
+                </div>
+
+                <div class="event-info">
+
+                    <h3>THE RECEPTION</h3>
+
+                    <p>Amufie, Edem, Nru</p>
+
+                    <p>Nsukka, Enugu State</p>
+
+                </div>
+
+                <h2 class="final-message" id="finalMessage">
+
+                    Love is in the air! ♡
+
+                </h2>
+
+                <p class="invite-message" id="inviteMessage">
+
+                    And so is cake, music and celebration!
+
+                    Join us as we begin our forever together.
+
+                </p>
+
+                <button class="rsvp-btn" id="rsvpBtn" onclick="rsvp()">
+
+                    RSVP NOW
+
+                </button>
+
+                <p class="closing-message">With love, Michael & Mirabel ♡</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
