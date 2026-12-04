@@ -4,6 +4,12 @@ function openInvitation() {
 const envelope = document.getElementById("envelope");
 const screen = document.getElementById("envelopeScreen");
 const website = document.getElementById("website");
+const audio = document.getElementById("weddingMusic");
+
+if (audio) {
+audio.currentTime = 0;
+audio.play().catch(error => console.log("Music playback failed:", error));
+}
 
 envelope.classList.add("open");
 

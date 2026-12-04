@@ -240,6 +240,11 @@ text-align: center;
 color: white;
 overflow: hidden;
 padding: 50px 20px;
+background: linear-gradient(
+rgba(20, 10, 18, 0.35),
+rgba(20, 10, 18, 0.45)
+), url("images/background.PNG") center center / cover no-repeat;
+
 }
 
 .hero-photo {
