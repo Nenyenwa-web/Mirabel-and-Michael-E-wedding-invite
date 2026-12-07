@@ -175,23 +175,45 @@ if (!board || !message || !resetButton) return;
 let pieces = [];
 let selectedIndex = null;
 let moves = 0;
+let puzzleSolved = false;
+
+// Read the actual dimensions of the original photograph.
+const puzzleImage = new Image();
+puzzleImage.src = "images/puzzle.png";
+
+function startPuzzle() {
+if (!puzzleImage.naturalWidth || !puzzleImage.naturalHeight) {
+message.textContent = "Sorry, the puzzle picture could not be loaded.";
+return;
+}
+
+// Keep the puzzle in the photograph's original proportions.
+board.style.aspectRatio =
+`${puzzleImage.naturalWidth} / ${puzzleImage.naturalHeight}`;
+
+shufflePieces();
+}
 
 function shufflePieces() {
+board.classList.remove("solved");
+puzzleSolved = false;
+
 pieces = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
-// Shuffle the picture pieces
+// Shuffle the nine pieces.
 for (let i = pieces.length - 1; i > 0; i--) {
 const j = Math.floor(Math.random() * (i + 1));
 [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
 }
 
-// Avoid starting with an already completed picture
+// Prevent the puzzle from starting already solved.
 if (pieces.every((piece, index) => piece === index)) {
 [pieces[0], pieces[1]] = [pieces[1], pieces[0]];
 }
 
 selectedIndex = null;
 moves = 0;
+
 message.textContent =
 "Tap one piece, then another, to swap them and complete our picture.";
 
@@ -225,9 +247,12 @@ board.appendChild(tile);
 }
 
 function handleTileClick(index) {
+if (puzzleSolved) return;
+
 if (selectedIndex === null) {
 selectedIndex = index;
-message.textContent = "Now choose the piece you want to swap with.";
+message.textContent =
+"Now choose the piece you want to swap with.";
 renderPuzzle();
 return;
 }
@@ -238,7 +263,7 @@ renderPuzzle();
 return;
 }
 
-// Swap the two selected pieces
+// Swap the selected pieces.
 [pieces[selectedIndex], pieces[index]] =
 [pieces[index], pieces[selectedIndex]];
 
@@ -246,9 +271,7 @@ selectedIndex = null;
 moves++;
 
 if (pieces.every((piece, position) => piece === position)) {
-renderPuzzle();
-message.textContent =
-`You did it! ❤️ You solved it! in ${moves} moves. One picture, two hearts, one beautiful journey.`;
+revealCompletedPicture();
 return;
 }
 
@@ -256,10 +279,33 @@ message.textContent = `Beautiful! Keep going. Moves: ${moves}`;
 renderPuzzle();
 }
 
+function revealCompletedPicture() {
+puzzleSolved = true;
+
+// Remove the puzzle pieces and reveal the original photograph.
+board.classList.add("solved");
+board.innerHTML = "";
+
+const completedImage = document.createElement("img");
+completedImage.src = "images/puzzle.png";
+completedImage.alt = "Mirabel and Michael";
+completedImage.className = "puzzle-complete-image";
+
+board.appendChild(completedImage);
+
+message.textContent =
+"You did it! ❤️ One picture, two hearts, one beautiful journey. We can't wait to celebrate with you!";
+}
+
 resetButton.addEventListener("click", shufflePieces);
 
-// Start the puzzle when the page loads
-shufflePieces();
+if (puzzleImage.complete && puzzleImage.naturalWidth) {
+startPuzzle();
+} else {
+puzzleImage.onload = startPuzzle;
+puzzleImage.onerror = () => {
+message.textContent =
+"Sorry, we couldn't load our puzzle picture. Please try again later.";
+};
+}
 })();
-
-
