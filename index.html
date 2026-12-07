@@ -1,170 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#5b1237">
-<title>Mirabel & Michael | Our Wedding</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b1237">
+  <title>Mirabel & Michael | Our Wedding</title>
+  <link rel="preload" as="image" href="images/background.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<!-- OPENING ENVELOPE -->
-<div class="envelope-screen" id="envelopeScreen">
-<div class="envelope-intro">
-<p class="small-gold">A SPECIAL INVITATION</p>
-<h1>With love,</h1>
-<p class="intro-names">Mirabel <span>&</span> Michael</p>
+  <!-- OPENING ENVELOPE -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-intro">
+      <p class="small-gold">A SPECIAL INVITATION</p>
+      <h1>With love,</h1>
+      <p class="intro-names">Mirabel <span>&</span> Michael</p>
 
-<div class="envelope" id="envelope" onclick="openInvitation()">
-<div class="envelope-back"></div>
-<div class="envelope-letter">
-<p>YOU ARE CORDIALLY INVITED</p>
-<h2>M <span>&</span> M</h2>
-<small>06 . 01 . 2027</small>
-</div>
-<div class="envelope-front"></div>
-<div class="envelope-flap"></div>
-<div class="wax-seal">M<span>&</span>M</div>
+      <div class="envelope" id="envelope" onclick="openInvitation()" role="button" tabindex="0" aria-label="Open wedding invitation">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">
+          <p>YOU ARE CORDIALLY INVITED</p>
+          <h2>M <span>&</span> M</h2>
+          <small>06 . 01 . 2027</small>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">M<span>&</span>M</div>
+      </div>
+
+      <button class="open-button" type="button" onclick="openInvitation()">OPEN YOUR INVITATION</button>
+      <p class="tap-note">A celebration of love, faith and forever</p>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE -->
+  <main id="website">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">TOGETHER WITH OUR FAMILIES' BLESSINGS</p>
+        <p class="script-text">We are getting married</p>
+        <h1>Chinenye Mirabel</h1>
+        <div class="ampersand">&</div>
+        <h1>Izuchukwu Michael</h1>
+        <div class="gold-line"></div>
+        <p class="hero-date">WEDNESDAY · 6 JANUARY 2027</p>
+        <a href="#countdown" class="discover-button">DISCOVER OUR DAY ↓</a>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section" id="countdown">
+      <p class="section-kicker">THE COUNTDOWN BEGINS</p>
+      <h2>Until our forever</h2>
+      <p class="script-text">Every second brings us closer</p>
+      <div class="countdown">
+        <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+        <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>MINUTES</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>SECONDS</small></div>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="invitation-section">
+      <p class="section-kicker">THE PLEASURE OF YOUR COMPANY</p>
+      <h2>Join us as we say<br><em>“I do”</em></h2>
+      <div class="ornament">✦</div>
+      <p class="invitation-copy">
+        With grateful hearts and joy beyond words, we invite you
+        to celebrate the beginning of our forever as we unite in
+        holy matrimony and traditional marriage.
+      </p>
+
+      <div class="event-card">
+        <p class="card-kicker">OUR WEDDING DAY</p>
+        <h3>Wednesday</h3>
+        <div class="event-date">06</div>
+        <h3>January 2027</h3>
+        <div class="gold-line"></div>
+
+        <div class="event-detail">
+          <span class="detail-icon">✦</span>
+          <h4>HOLY MASS</h4>
+          <p>10:00 AM Prompt</p>
+          <p>St. Theresa's Cathedral</p>
+          <p>Nsukka, Enugu State</p>
+        </div>
+
+        <div class="event-divider"></div>
+
+        <div class="event-detail">
+          <span class="detail-icon">✦</span>
+          <h4>RECEPTION & TRADITIONAL MARRIAGE</h4>
+          <p>Immediately after Mass</p>
+          <p>Ncheke Primary School</p>
+          <p>Nru, Nsukka</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY CAROUSEL -->
+    <section class="gallery-section" aria-label="Wedding photo gallery">
+      <p class="section-kicker">A LITTLE GLIMPSE OF US</p>
+      <h2>Our favourite moments</h2>
+      <p class="script-text">A picture speaks a thousand words</p>
+
+      <div class="gallery-viewport">
+        <div class="gallery" id="weddingGallery">
+          <img src="images/photo-2.PNG" alt="Mirabel and Michael together" loading="lazy">
+          <img src="images/photo-3.PNG" alt="A special moment together" loading="lazy">
+          <img src="images/photo-4.PNG" alt="Mirabel and Michael" loading="lazy">
+          <img src="images/photo-5.PNG" alt="A beautiful couple portrait" loading="lazy">
+          <img src="images/photo-6.PNG" alt="A lovely moment together" loading="lazy">
+          <img src="images/photo-1.PNG" alt="Our traditional wedding photograph" loading="lazy">
+          <img src="images/photo-7.PNG" alt="Mirabel and Michael" loading="lazy">
+          <img src="images/photo-8.PNG" alt="Mirabel and Michael" loading="lazy">
+          <img src="images/photo-9.PNG" alt="Mirabel and Michael" loading="lazy">
+        </div>
+      </div>
+
+      <div class="gallery-controls">
+        <button id="galleryPrev" type="button" aria-label="Previous picture">&#10094;</button>
+        <div id="galleryDots" class="gallery-dots" aria-label="Choose a picture"></div>
+        <button id="galleryNext" type="button" aria-label="Next picture">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- OUR LITTLE PUZZLE -->
+<section class="puzzle-section" id="ourPuzzle">
+<div class="puzzle-content">
+<p class="section-eyebrow">A LITTLE GAME OF LOVE</p>
+<h2>Can You Piece Us Together?</h2>
+<p class="puzzle-intro">
+Every piece tells a part of our story.
+Put them together to reveal our picture.
+</p>
+
+<div class="puzzle-board" id="puzzleBoard">
+<!-- Puzzle pieces will appear here -->
 </div>
 
-<button class="open-button" onclick="openInvitation()">
-OPEN YOUR INVITATION
+<p class="puzzle-message" id="puzzleMessage">
+Move the pieces around until our picture comes together.
+</p>
+
+<button class="puzzle-reset" id="puzzleReset" type="button">
+Shuffle Puzzle
 </button>
-<p class="tap-note">A celebration of love, faith and forever</p>
-</div>
-</div>
-
-<!-- MAIN WEBSITE -->
-<main id="website">
-
-<!-- HERO -->
-<section class="hero">
-<div class="hero-photo"></div>
-<div class="hero-overlay"></div>
-
-<div class="hero-content">
-<p class="eyebrow">TOGETHER WITH OUR FAMILIES' BLESSINGS</p>
-<p class="script-text">We are getting married</p>
-<h1>Chinenye Mirabel</h1>
-<div class="ampersand">&</div>
-<h1>Izuchukwu Michael</h1>
-<div class="gold-line"></div>
-<p class="hero-date">WEDNESDAY · 6 JANUARY 2027</p>
-<a href="#countdown" class="discover-button">DISCOVER OUR DAY ↓</a>
 </div>
 </section>
+    <!-- CLOSING -->
+    <section class="closing-section">
+      <div class="closing-flower">✿</div>
+      <p class="section-kicker">AND SO, OUR FOREVER BEGINS</p>
+      <h2>One love.<br>One lifetime.</h2>
+      <p class="script-text">We can't wait to celebrate with you.</p>
+      <div class="gold-line"></div>
+      <h3>Mirabel <span>&</span> Michael</h3>
+      <p class="closing-date">06 · 01 · 2027</p>
+      <p class="bible-verse">
+        “And above all these put on love, which binds everything
+        together in perfect harmony.”
+      </p>
+      <small>COLOSSIANS 3:14</small>
+    </section>
 
-<!-- COUNTDOWN -->
-<section class="countdown-section" id="countdown">
-<p class="section-kicker">THE COUNTDOWN BEGINS</p>
-<h2>Until our forever</h2>
-<p class="script-text">Every second brings us closer</p>
+    <footer>MADE WITH LOVE · M & M · 2027</footer>
+  </main>
 
-<div class="countdown">
-<div class="time-box">
-<span id="days">00</span>
-<small>DAYS</small>
-</div>
-<div class="time-box">
-<span id="hours">00</span>
-<small>HOURS</small>
-</div>
-<div class="time-box">
-<span id="minutes">00</span>
-<small>MINUTES</small>
-</div>
-<div class="time-box">
-<span id="seconds">00</span>
-<small>SECONDS</small>
-</div>
-</div>
-</section>
+  <audio id="weddingMusic" preload="auto">
+    <source src="special-one.mp3" type="audio/mpeg">
+  </audio>
 
-<!-- INVITATION -->
-<section class="invitation-section">
-<p class="section-kicker">THE PLEASURE OF YOUR COMPANY</p>
-<h2>Join us as we say<br><em>“I do”</em></h2>
-<div class="ornament">✦</div>
-
-<p class="invitation-copy">
-With grateful hearts and joy beyond words, we invite you
-to celebrate the beginning of our forever as we unite in
-holy matrimony and traditional marriage.
-</p>
-
-<div class="event-card">
-<p class="card-kicker">OUR WEDDING DAY</p>
-<h3>Wednesday</h3>
-<div class="event-date">06</div>
-<h3>January 2027</h3>
-<div class="gold-line"></div>
-
-<div class="event-detail">
-<span class="detail-icon">✦</span>
-<h4>HOLY MASS</h4>
-<p>10:00 AM Prompt</p>
-<p>St. Theresa's Cathedral</p>
-<p>Nsukka, Enugu State</p>
-</div>
-
-<div class="event-divider"></div>
-
-<div class="event-detail">
-<span class="detail-icon">✦</span>
-<h4>RECEPTION & TRADITIONAL MARRIAGE</h4>
-<p>Immediately after Mass</p>
-<p>Ncheke Primary School</p>
-<p>Nru, Nsukka</p>
-</div>
-</div>
-</section>
-
-<!-- PHOTO GALLERY -->
-<section class="gallery-section">
-<p class="section-kicker">A LITTLE GLIMPSE OF US</p>
-<h2>Our favourite moments</h2>
-<p class="script-text">A picture speaks a thousand words</p>
-
-<div class="gallery">
-<img src="images/photo-2.PNG" alt="Mirabel and Michael together">
-<img src="images/photo-3.PNG" alt="A special moment together">
-<img src="images/photo-4.PNG" alt="Mirabel and Michael">
-<img src="images/photo-5.PNG" alt="A beautiful couple portrait">
-<img src="images/photo-6.PNG" alt="A lovely moment together">
-<img src="images/photo-1.PNG" alt="Our traditional wedding photograph">
-</div>
-</section>
-
-<!-- CLOSING -->
-<section class="closing-section">
-<div class="closing-flower">✿</div>
-<p class="section-kicker">AND SO, OUR FOREVER BEGINS</p>
-<h2>One love.<br>One lifetime.</h2>
-<p class="script-text">We can't wait to celebrate with you.</p>
-<div class="gold-line"></div>
-<h3>Mirabel <span>&</span> Michael</h3>
-<p class="closing-date">06 · 01 · 2027</p>
-<p class="bible-verse">
-“And above all these put on love, which binds everything
-together in perfect harmony.”
-</p>
-<small>COLOSSIANS 3:14</small>
-</section>
-
-<footer>
-MADE WITH LOVE · M & M · 2027
-</footer>
-
-</main>
-
-<script src="script.js"></script>
-<audio id="weddingMusic" preload="auto">
-<source src="special-one.mp3" type="audio/mpeg">
-</audio>
+  <script src="script.js"></script>
 </body>
 </html>
